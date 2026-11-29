@@ -234,10 +234,10 @@ export const webgl2 = {
   glBindTexture: (target, id) => gl.bindTexture(target, textures[id]),
   glGetBooleanv: (pname, ptr) => {
     if (pname == 0x8E4F) {
-      memory.u8[ptr >> 2] = extProvokeMode;
+      memory.u8[ptr] = extProvokeMode ? 1 : 0;
       return;
     }
-    memory.u8[ptr >> 2] = gl.getParameter(pname);
+    memory.u8[ptr] = gl.getParameter(pname);
   },
   glGetIntegerv: (pname, ptr) => {
     if (pname == 0x8E4F) {
@@ -255,10 +255,10 @@ export const webgl2 = {
   },
   glGetDoublev: (pname, ptr) => {
     if (pname == 0x8E4F) {
-      memory.f64[ptr >> 2] = extProvokeMode;
+      memory.f64[ptr >> 3] = extProvokeMode;
       return;
     }
-    memory.f64[ptr >> 2] = gl.getParameter(pname);
+    memory.f64[ptr >> 3] = gl.getParameter(pname);
   },
   glTexParameteri: (target, pname, param) => gl.texParameteri(target, pname, param),
   glTexParameterf: (target, pname, param) => gl.texParameterf(target, pname, param),
