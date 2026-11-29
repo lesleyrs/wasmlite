@@ -13,9 +13,22 @@ const vbos = [];
 const textures = [];
 const framebuffers = [];
 
+// extension
+let extProvokeMode = 0x8E4E;
+
 // TODO check return values, add missing gl funcs, fix performance issue?
 export const webgl2 = {
   // non standard
+  // https://registry.khronos.org/webgl/extensions/WEBGL_provoking_vertex/
+  // gles doesn't have glProvokingVertex just angle and desktop gl
+  // function optimizeAssumingFlatsHaveSameFirstAndLastData(gl) {
+  glProvokingVertex: (provokeMode) => {
+    const epv = gl.getExtension('WEBGL_provoking_vertex');
+    if (epv) {
+      epv.provokingVertexWEBGL(provokeMode);
+      extProvokeMode = provokeMode;
+    }
+  },
   glPolygonMode: (face, mode) => {
     const polygonMode = gl.getExtension("WEBGL_polygon_mode");
     if (polygonMode) {
@@ -219,8 +232,34 @@ export const webgl2 = {
     glGenObjects(n, ptr, "createTexture", textures);
   },
   glBindTexture: (target, id) => gl.bindTexture(target, textures[id]),
-  glGetIntegerv: (pname, ptr) => memory.u32[ptr >> 2] = gl.getParameter(pname),
-  glGetFloatv: (pname, ptr) => memory.f32[ptr >> 2] = gl.getParameter(pname),
+  glGetBooleanv: (pname, ptr) => {
+    if (pname == 0x8E4F) {
+      memory.u8[ptr >> 2] = extProvokeMode;
+      return;
+    }
+    memory.u8[ptr >> 2] = gl.getParameter(pname);
+  },
+  glGetIntegerv: (pname, ptr) => {
+    if (pname == 0x8E4F) {
+      memory.u32[ptr >> 2] = extProvokeMode;
+      return;
+    }
+    memory.u32[ptr >> 2] = gl.getParameter(pname);
+  },
+  glGetFloatv: (pname, ptr) => {
+    if (pname == 0x8E4F) {
+      memory.f32[ptr >> 2] = extProvokeMode;
+      return;
+    }
+    memory.f32[ptr >> 2] = gl.getParameter(pname);
+  },
+  glGetDoublev: (pname, ptr) => {
+    if (pname == 0x8E4F) {
+      memory.f64[ptr >> 2] = extProvokeMode;
+      return;
+    }
+    memory.f64[ptr >> 2] = gl.getParameter(pname);
+  },
   glTexParameteri: (target, pname, param) => gl.texParameteri(target, pname, param),
   glTexParameterf: (target, pname, param) => gl.texParameterf(target, pname, param),
   glTexImage2D: (target, level, internalformat, width, height, border, format, type, pixelsPtr) => {

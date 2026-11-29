@@ -352,7 +352,13 @@ typedef khronos_uint8_t GLubyte;
 #define GL_MAX_RENDERBUFFER_SIZE          0x84E8
 #define GL_INVALID_FRAMEBUFFER_OPERATION  0x0506
 
-// non standard
+// NOTE: non standard
+// GLES doesn't have glProvokingVertex extension this is based on angle/desktop gl
+#define GL_FIRST_VERTEX_CONVENTION        0x8E4D
+#define GL_LAST_VERTEX_CONVENTION         0x8E4E
+#define GL_PROVOKING_VERTEX               0x8E4F
+WASM_IMPORT(void, glProvokingVertex, (GLenum mode));
+
 #define GL_LINE					0x1B01
 #define GL_FILL					0x1B02
 #define GL_POLYGON_MODE				0x0B40

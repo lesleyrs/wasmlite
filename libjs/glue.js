@@ -120,7 +120,6 @@ export const glue = {
       // disable antialias by default to align better with desktop
       // TODO allow setting attributes
       ctx = canvas.getContext(ctxString, { antialias: false, alpha: false });
-      optimizeAssumingFlatsHaveSameFirstAndLastData(ctx);
       ctx.getExtension("EXT_texture_filter_anisotropic");
 
       const debugInfo = ctx.getExtension('WEBGL_debug_renderer_info');
@@ -247,14 +246,6 @@ function setMainLoop(cb, arg, fps) {
   }
 
   frame(last);
-}
-
-// https://registry.khronos.org/webgl/extensions/WEBGL_provoking_vertex/
-function optimizeAssumingFlatsHaveSameFirstAndLastData(gl) {
-  const epv = gl.getExtension('WEBGL_provoking_vertex');
-  if (epv) {
-    epv.provokingVertexWEBGL(epv.FIRST_VERTEX_CONVENTION_WEBGL);
-  }
 }
 
 function setWheelCB(name, userdata, cb) {
