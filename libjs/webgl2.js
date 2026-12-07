@@ -263,7 +263,7 @@ export const webgl2 = {
   glTexParameteri: (target, pname, param) => gl.texParameteri(target, pname, param),
   glTexParameterf: (target, pname, param) => gl.texParameterf(target, pname, param),
   glTexImage2D: (target, level, internalformat, width, height, border, format, type, pixelsPtr) => {
-    const pixels = getPixels(pixelsPtr, width, height, 0, format, type);
+    const pixels = getPixels(pixelsPtr, width, height, 1, format, type);
     gl.texImage2D(target, level, internalformat, width, height, border, format, type, pixels);
   },
   glTexImage3D: (target, level, internalformat, width, height, depth, border, format, type, pixelsPtr) => {
