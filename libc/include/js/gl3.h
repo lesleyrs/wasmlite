@@ -366,6 +366,17 @@ WASM_IMPORT(void, glProvokingVertex, (GLenum mode));
 WASM_IMPORT(void, glPolygonMode, (GLenum face, GLenum mode));
 
 WASM_IMPORT(void, glTexImage2DBitmap, (GLenum target, GLint level, GLint internalformat, GLenum format, GLenum type, const GLubyte* data, GLuint count, GLsizei *width, GLsizei *height, const GLchar* mimetype, GLboolean flipY));
+
+#define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
+#define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
+
+#define GL_LOWER_LEFT 0x8CA1
+#define GL_UPPER_LEFT 0x8CA2
+#define GL_NEGATIVE_ONE_TO_ONE 0x935E
+#define GL_ZERO_TO_ONE 0x935F
+#define GL_CLIP_ORIGIN 0x935C
+#define GL_CLIP_DEPTH_MODE 0x935D
+WASM_IMPORT(void, glClipControlEXT, (GLenum origin, GLenum depth));
 //
 
 WASM_IMPORT(void, glActiveTexture, (GLenum texture));

@@ -55,8 +55,18 @@ export const webgl2 = {
     bmp.close();
   }),
   // end non standard
+  glClipControlEXT: (origin, depth) => {
+    const ext = gl.getExtension("EXT_clip_control");
+    if (ext) {
+      ext.clipControlEXT(origin, depth);
+    }
+  },
   glGetString: (name) => {
     const str = gl.getParameter(name);
+    return allocString(str);
+  },
+  glGetStringi: (name, index) => {
+    const str = gl.getSupportedExtensions()[index]; // reduce gl calls by caching?
     return allocString(str);
   },
   glClearColor: (r, g, b, a) => gl.clearColor(r, g, b, a),
@@ -244,6 +254,11 @@ export const webgl2 = {
       memory.u32[ptr >> 2] = extProvokeMode;
       return;
     }
+    if (pname == 0x821D) {
+      memory.u32[ptr >> 2] = gl.getSupportedExtensions().length;
+      return;
+    }
+
     memory.u32[ptr >> 2] = gl.getParameter(pname);
   },
   glGetFloatv: (pname, ptr) => {
